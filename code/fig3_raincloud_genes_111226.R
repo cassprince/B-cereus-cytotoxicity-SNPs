@@ -16,11 +16,13 @@ df_plot = df_genes %>%
   mutate(genes = gsub("cytK2", "cytK-2", genes)) %>%
   mutate(genes = factor(genes, levels = c("nheABC", "hblCDAB", "cytK-1", "cytK-2"))) 
 df_summ = df_plot %>%
+  filter(genes!= "nheABC", genes!= "cytK-1") %>%
   group_by(genes, presence) %>%
   summarize(n = n())
 
-
-ggplot(df_plot, aes(x = presence, y = cytotoxicity)) +
+df_plot %>% 
+  filter(genes!= "nheABC", genes!= "cytK-1") %>%
+ggplot(aes(x = presence, y = cytotoxicity)) +
   geom_hline(yintercept = 0.51, color = "gray", linetype = 1) +
   stat_halfeye(justification = -0.9, width = 0.3, .width = 0) +
   geom_boxplot(width = 0.4, aes(fill = presence)) +
@@ -37,7 +39,7 @@ ggplot(df_plot, aes(x = presence, y = cytotoxicity)) +
   scale_fill_manual(values = c("#FCC983", "#B5DCFF")) +
   facet_wrap(~genes, nrow = 1)
 
-ggsave("../fig3_raincloud_genes_111126.png", width = 7.4, height = 4.3, units = "in")
+ggsave("../fig3_raincloud_genes_120726.png", width = 3.5, height = 4.3, units = "in")
 
 
 
